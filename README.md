@@ -1,6 +1,6 @@
 # LuLu Money – MENA CX Prototype
 
-Hiring assessment work for LuLu Money: an interactive, self-contained HTML prototype of proposed mobile-app improvements, plus the product brief behind it.
+LuLu Money: an interactive, self-contained HTML prototype of proposed mobile-app improvements, plus the product brief behind it.
 
 ## Contents
 
