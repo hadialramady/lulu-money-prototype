@@ -122,14 +122,19 @@ html[lang="ar"] .ba-row b{letter-spacing:0}
 .card{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh-1);padding:14px}
 .card + .card{margin-top:10px}
 .bp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bp-tile{position:relative;text-align:start;border-radius:var(--r-md);padding:14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;transition:transform .15s var(--ease)}
-.bp-tile:active{transform:scale(.98)}
-.bp-tile b{font-size:15px;font-weight:600}
-.bp-tile small{font-size:11.5px;opacity:.9;line-height:1.35}
-.bp-tile .bg-ic{position:absolute;inset-inline-end:-8px;bottom:-10px;opacity:.16}
-.bp-tile .bg-ic svg{width:76px;height:76px;stroke-width:1.4}
-.mybills-strip{display:flex;align-items:center;gap:12px;margin-top:10px;background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh-1);padding:12px 14px;width:100%;text-align:start;border:1px solid transparent;transition:border-color .15s}
-.mybills-strip:hover{border-color:var(--sky-2)}
+.bo-card{padding:8px 6px;margin-top:4px}
+.bo-card .svc{font-size:12px;padding:8px 2px;justify-content:flex-start}
+.bo-card .svc:active{background:var(--sky)}
+.bo-card .svc.hot .ic{background:#FDEBDF;color:#B4460F}
+.sub-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 2px 6px;min-height:36px}
+.sec-hd .link,.sub-hd .link{min-height:44px}
+.fab.away{opacity:0;visibility:hidden}
+.sub-hd h3{font-size:14px;font-weight:600;margin:0}
+.due-row{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:68px;border-top:1px solid var(--line-2)}
+.due-row:first-child{border-top:0}
+.due-row .nm{font-size:14px;font-weight:600;display:block;line-height:1.35}
+.due-row .btn.sm{height:44px}
+.due-foot{padding:10px 12px;border-top:1px solid var(--line-2)}
 .mb-ic{width:42px;height:42px;border-radius:12px;background:var(--sky);color:var(--blue-ink);display:grid;place-items:center;flex:none}
 .grow{flex:1;min-width:0}
 .t-strong{font-weight:600}
@@ -148,7 +153,7 @@ html[lang="ar"] .ba-row b{letter-spacing:0}
 .chip.add{border-style:dashed;color:var(--blue-ink)}
 .chip .x{opacity:.7}
 .flag{font-size:16px;line-height:1}
-.fab{position:absolute;inset-inline-end:16px;bottom:96px;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(26,155,230,.45);z-index:25}
+.fab{position:absolute;inset-inline-end:16px;bottom:96px;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(26,155,230,.45);z-index:25;transition:opacity .18s,visibility .18s}
 
 /* bottom nav */
 .bnav{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px 18px;box-shadow:0 -4px 16px rgba(14,27,43,.05)}
@@ -163,7 +168,7 @@ html[lang="ar"] .ba-row b{letter-spacing:0}
 .li:first-child{border-top:0}
 button.li:hover,.li.clickable:hover{background:#F8FAFC}
 .li .chev{color:#A0AEC0}
-.logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;flex:none;letter-spacing:-.02em;position:relative}
+.logo{direction:ltr;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;flex:none;letter-spacing:-.02em;position:relative}
 .logo.round{border-radius:50%}
 .logo.ph::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1.5px dashed rgba(255,255,255,.75)}
 .pad{padding:14px}
@@ -405,6 +410,8 @@ const IC = {
   wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
   flame:'<path d="M12 22c4 0 7-2.7 7-7 0-5-5-7-4-13-3 2-6 5-6 9-1-1-2-2-2-4-2 2-2 5-2 8 0 4.3 3 7 7 7z"/>',
   bus:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/>',
+  car:'<path d="M5 11l1.6-4.6A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.4L19 11"/><rect x="3" y="11" width="18" height="6.5" rx="2"/><path d="M6 17.5V20M18 17.5V20M7 14.2h.01M17 14.2h.01"/>',
+  pipe:'<path d="M3 5v6M3 8h9a4 4 0 0 1 4 4v3M13 15h6"/><path d="M16 18.2s-1.6 1.7-1.6 2.7a1.6 1.6 0 0 0 3.2 0c0-1-1.6-2.7-1.6-2.7z"/>',
   tv:'<rect x="2" y="6" width="20" height="13" rx="2"/><path d="m8 2 4 4 4-4"/>',
   globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.8 3.8 6 3.8 9.5S14.5 18.7 12 21.5C9.5 18.7 8.2 15.5 8.2 12S9.5 5.3 12 2.5z"/>',
   pin:'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',
@@ -514,7 +521,7 @@ const CATS = {
   transport:{ic:'bus', n:{en:'Transportation', ar:'المواصلات'}, d:{en:'Tolls, transit cards', ar:'الرسوم المرورية وبطاقات النقل'}},
   other:{ic:'layers', n:{en:'Other billers', ar:'جهات أخرى'}, d:{en:'Other supported services', ar:'خدمات أخرى مدعومة'}},
 };
-/* Billers. obs:true = appears in the supplied screenshot of the current app.
+/* Billers. obs:true = appears in the supplied screenshot or recordings of the current app.
    Everything else is an illustrative placeholder, not a confirmed integration. */
 const BILLERS = {
   ae_elec:{c:'AE', cat:'utilities', ic:'zap', col:'#0E7C66', mono:'EL', obs:false, enq:true, partial:true, credit:true, acct:{en:'Account number', ar:'رقم الحساب'}, n:{en:'Electricity provider (illustrative)', ar:'مزوّد الكهرباء (توضيحي)'}},
@@ -523,7 +530,14 @@ const BILLERS = {
   ae_gas:{c:'AE', cat:'utilities', ic:'flame', col:'#C08A00', mono:'LG', obs:true, enq:false, partial:true, credit:true, acct:{en:'Customer number', ar:'رقم العميل'}, n:{en:'Lootah BCGas', ar:'لوتاه بي سي غاز'}},
   ae_eand:{c:'AE', cat:'telecom', ic:'phone', col:'#E00800', mono:'e&', obs:true, enq:true, partial:true, credit:true, prepaid:true, acct:{en:'Mobile or account number', ar:'رقم الهاتف أو الحساب'}, n:{en:'e& (etisalat and)', ar:'إي آند (اتصالات)'}},
   ae_du:{c:'AE', cat:'telecom', ic:'wifi', col:'#6A2C91', mono:'du', obs:true, enq:true, partial:true, credit:true, prepaid:true, acct:{en:'Account number', ar:'رقم الحساب'}, n:{en:'du', ar:'دو'}},
-  ae_toll:{c:'AE', cat:'transport', ic:'bus', col:'#475467', mono:'TR', obs:false, enq:true, partial:false, credit:true, acct:{en:'Account / plate reference', ar:'رقم الحساب / اللوحة'}, n:{en:'Toll / transit provider (illustrative)', ar:'مزوّد رسوم الطرق / النقل (توضيحي)'}},
+  ae_ewe:{c:'AE', cat:'utilities', ic:'zap', col:'#0B7A75', mono:'EW', obs:true, enq:true, partial:true, credit:true, acct:{en:'Account number', ar:'رقم الحساب'}, n:{en:'Etihad Water & Electricity', ar:'الاتحاد للماء والكهرباء'}},
+  ae_taqa:{c:'AE', cat:'utilities', ic:'zap', col:'#1F4E9E', mono:'TQ', obs:true, enq:true, partial:true, credit:true, acct:{en:'Account number', ar:'رقم الحساب'}, n:{en:'TAQA', ar:'طاقة'}},
+  ae_elife:{c:'AE', cat:'telecom', ic:'wifi', col:'#B80600', mono:'eL', obs:true, enq:true, partial:true, credit:true, acct:{en:'Account number', ar:'رقم الحساب'}, n:{en:'Etisalat eLife', ar:'اتصالات إي لايف'}},
+  ae_nol:{c:'AE', cat:'transport', ic:'bus', col:'#8A1538', mono:'no', obs:true, enq:false, topup:true, partial:false, credit:true, acct:{en:'Nol card number', ar:'رقم بطاقة نول'}, help:'card_help', n:{en:'Nol', ar:'نول'}},
+  ae_salik:{c:'AE', cat:'transport', ic:'car', col:'#33507A', mono:'SA', obs:true, enq:false, topup:true, partial:false, credit:true, acct:{en:'Salik account number', ar:'رقم حساب سالك'}, help:'salik_help', n:{en:'Salik', ar:'سالك'}},
+  ae_hafilat:{c:'AE', cat:'transport', ic:'bus', col:'#0F766E', mono:'HA', obs:true, enq:false, topup:true, partial:false, credit:true, acct:{en:'Hafilat card number', ar:'رقم بطاقة حافلات'}, help:'card_help', n:{en:'Hafilat', ar:'حافلات'}},
+  ae_police:{c:'AE', cat:'transport', ic:'car', col:'#14532D', mono:'DP', obs:true, enq:true, partial:false, credit:true, acct:{en:'Fine, traffic file, plate or license number', ar:'رقم المخالفة أو الملف المروري أو اللوحة أو الرخصة'}, help:'fine_help', n:{en:'Dubai Police fines', ar:'مخالفات شرطة دبي'}},
+  ae_parking:{c:'AE', cat:'transport', ic:'car', col:'#9F1239', mono:'RP', obs:true, enq:true, partial:false, credit:true, acct:{en:'Fine or plate number', ar:'رقم المخالفة أو اللوحة'}, help:'fine_help', n:{en:'RTA parking fines', ar:'مخالفات مواقف هيئة الطرق والمواصلات'}},
   eg_elec:{c:'EG', cat:'utilities', ic:'zap', col:'#B54708', mono:'EE', obs:false, enq:true, partial:true, credit:false, acct:{en:'Meter / account number', ar:'رقم العداد / الحساب'}, n:{en:'Electricity provider – Egypt (illustrative)', ar:'مزوّد الكهرباء – مصر (توضيحي)'}},
   eg_water:{c:'EG', cat:'utilities', ic:'drop', col:'#0B6E99', mono:'EW', obs:false, enq:true, partial:false, credit:false, acct:{en:'Account number', ar:'رقم الحساب'}, n:{en:'Water provider – Egypt (illustrative)', ar:'مزوّد المياه – مصر (توضيحي)'}},
   eg_net:{c:'EG', cat:'telecom', ic:'wifi', col:'#5B3FA8', mono:'EI', obs:false, enq:true, partial:false, credit:false, acct:{en:'Landline number', ar:'رقم الهاتف الأرضي'}, n:{en:'Internet provider – Egypt (illustrative)', ar:'مزوّد الإنترنت – مصر (توضيحي)'}},
@@ -533,6 +547,14 @@ const BILLERS = {
   in_mob:{c:'IN', cat:'telecom', ic:'phone', col:'#D92D20', mono:'IM', obs:false, enq:true, partial:false, credit:true, prepaid:true, acct:{en:'Mobile number', ar:'رقم الهاتف'}, n:{en:'Mobile operator – India (illustrative)', ar:'مشغّل الهاتف – الهند (توضيحي)'}},
   om_elec:{c:'OM', cat:'utilities', ic:'zap', col:'#027A48', mono:'OE', obs:false, enq:true, partial:true, credit:true, acct:{en:'Account number', ar:'رقم الحساب'}, n:{en:'Electricity provider – Oman (illustrative)', ar:'مزوّد الكهرباء – عُمان (توضيحي)'}},
   om_mob:{c:'OM', cat:'telecom', ic:'phone', col:'#155EEF', mono:'OM', obs:false, enq:true, partial:false, credit:true, prepaid:true, acct:{en:'Mobile number', ar:'رقم الهاتف'}, n:{en:'Mobile operator – Oman (illustrative)', ar:'مشغّل الهاتف – عُمان (توضيحي)'}},
+};
+/* Bill options on the homepage, per country: [label key, icon, billers]. One biller opens directly; several open a short picker. */
+const BILL_OPTS = {
+  AE:[['bo_recharge', 'phone'], ['bo_mobile', 'call', ['ae_eand', 'ae_du']], ['bo_internet', 'wifi', ['ae_elife', 'ae_du']], ['bo_power_water', 'zap', ['ae_ewe', 'ae_taqa']],
+    ['bo_gas', 'flame', ['ae_gas']], ['bo_sewer', 'pipe', ['ae_sewer']], ['bo_transit', 'bus', ['ae_nol', 'ae_salik', 'ae_hafilat']], ['bo_fines', 'car', ['ae_police', 'ae_parking']]],
+  EG:[['bo_recharge', 'phone'], ['bo_power', 'zap', ['eg_elec']], ['bo_water', 'drop', ['eg_water']], ['bo_internet', 'wifi', ['eg_net']]],
+  IN:[['bo_recharge', 'phone'], ['bo_mobile', 'call', ['in_mob']], ['bo_power', 'zap', ['in_elec']], ['bo_tv', 'tv', ['in_dth']]],
+  OM:[['bo_recharge', 'phone'], ['bo_mobile', 'call', ['om_mob']], ['bo_power', 'zap', ['om_elec']]],
 };
 const billerLogo = (id, round) => { const b = BILLERS[id]; return `<span class="logo ${round ? 'round' : ''} ${b.obs ? '' : 'ph'}" style="background:${b.col}" aria-hidden="true">${esc(b.mono)}</span>`; };
 
@@ -750,6 +772,11 @@ gm:['Good morning','صباح الخير'], ga:['Good afternoon','مساء الخ
 qa_send:['Send money','تحويل أموال'], qa_repeat:['Repeat last','تكرار آخر تحويل'], qa_activity:['My activity','نشاطي المالي'], qa_pending:['Pending payments','المدفوعات المعلّقة'],
 bills_payments:['Bills & Payments','الفواتير والمدفوعات'], pay_bills:['Pay Bills','دفع الفواتير'], pay_bills_d:['Utilities, telecom, transport & more','المرافق والاتصالات والمواصلات وغيرها'],
 recharge:['Recharge & Top Up','الشحن والتعبئة'], recharge_d:['Mobile recharge & prepaid services','شحن الهاتف والخدمات المدفوعة مسبقاً'],
+bills_recharge:['Bills & recharge','الفواتير والشحن'], all_billers:['All billers','كل الجهات'], bo_recharge:['Mobile recharge','شحن الهاتف'], bo_mobile:['Mobile bill','فاتورة الهاتف'], bo_internet:['Home internet','إنترنت المنزل'],
+bo_power_water:['Electricity & water','الكهرباء والمياه'], bo_power:['Electricity','الكهرباء'], bo_water:['Water','المياه'], bo_gas:['Gas','الغاز'], bo_sewer:['Sewerage','الصرف الصحي'], bo_transit:['Nol, Salik & Hafilat','نول وسالك وحافلات'], bo_fines:['Fines & parking','المخالفات والمواقف'], bo_tv:['TV','التلفزيون'],
+pay:['Pay','ادفع'], pay_x:['Pay {n}, {a}','ادفع {n}، {a}'], n_more_due:['{n} more due in My Bills','{n} أخرى مستحقة في فواتيري'], n_unchecked:['Couldn’t check {n} bill(s). Open My Bills to retry.','تعذّر التحقق من {n} من الفواتير. افتح فواتيري لإعادة المحاولة.'],
+recharge_again:['Recharge again','اشحن مجدداً'], topup_amt:['Top-up amount (AED)','مبلغ الشحن (درهم)'], topup_kind:['Top-up','شحن رصيد'], save_topup_d:['Recharge it again from the home screen in one tap.','اشحنه مجدداً من الرئيسية بنقرة واحدة.'],
+card_help:['Printed on the card.','مطبوع على البطاقة.'], salik_help:['Shown in your Salik account.','يظهر في حسابك لدى سالك.'], fine_help:['Use whichever number you have.','استخدم أي رقم متوفر لديك.'],
 my_bills:['My Bills','فواتيري'], checking_bills:['Checking your billers for latest amounts…','جارٍ التحقق من أحدث المبالغ لدى الجهات…'], n_due:['{n} bills due','{n} فواتير مستحقة'],
 one_overdue:['1 overdue','فاتورة متأخرة'], next_due:['next due {d}','الاستحقاق التالي {d}'], all_paid:['All caught up. No bills due.','لا توجد فواتير مستحقة.'],
 bill_countries:['Bill-payment countries','دول دفع الفواتير'], bills_for:['Bills for','فواتير'], add_country:['Add country','إضافة دولة'],
@@ -1038,8 +1065,8 @@ nt_send:['Bank & wallet recipient selection','اختيار مستفيد بنكي
 nt_help:['FAQ & Assistant','الأسئلة الشائعة والمساعد'], nt_branches:['Branch locator','مواقع الفروع'], nt_lang:['Arabic localisation & RTL','التعريب والاتجاه من اليمين لليسار'],
 n_home_cur:['Top Up sits on the home screen via "Add bills and Recharge"; postpaid bills sit inside "Pay Your Bills" among six service tiles.','يظهر الشحن في الرئيسية ضمن "أضف الفواتير والشحن"، بينما الفواتير الآجلة داخل "ادفع فواتيرك" بين ست خدمات.'],
 n_home_fric:['Regular bill payers navigate several screens; there is no view of what’s due.','يتنقل من يدفعون الفواتير بانتظام بين عدة شاشات، ولا توجد رؤية لما هو مستحق.'],
-n_home_prop:['A Bills & Payments block with Pay Bills and Recharge side by side, a live My Bills summary, saved bill countries and Send again shortcuts.','قسم للفواتير والمدفوعات يضم دفع الفواتير والشحن جنباً إلى جنب، وملخصاً حياً لفواتيري، ودول الفواتير المحفوظة واختصارات إعادة التحويل.'],
-n_home_ben:['Both bill types are one tap away, and customers see what’s due without searching.','كلا نوعي الفواتير على بُعد نقرة، ويرى العميل المستحق دون بحث.'],
+n_home_prop:['Every bill type is listed on the home screen for the chosen country. Bills due now have their own Pay button, and saved numbers can be recharged again in one tap.','تظهر كل أنواع الفواتير في الرئيسية حسب الدولة المختارة. لكل فاتورة مستحقة زر دفع خاص، ويمكن إعادة شحن الأرقام المحفوظة بنقرة واحدة.'],
+n_home_ben:['A new biller is two taps away instead of four, and a bill that is due goes straight to checkout.','الوصول إلى جهة جديدة بنقرتين بدلاً من أربع، والفاتورة المستحقة تنتقل مباشرة إلى الدفع.'],
 n_paybills_cur:['Postpaid journey: Pay Your Bills › Select Country › Select Category › Choose Provider, every time.','رحلة الفواتير الآجلة: ادفع فواتيرك › اختر الدولة › اختر الفئة › اختر المزوّد، في كل مرة.'],
 n_paybills_fric:['Customers re-select country and category for every bill; billers from home country are hard to discover.','يعيد العميل اختيار الدولة والفئة لكل فاتورة، ويصعب اكتشاف جهات بلده الأصلي.'],
 n_paybills_prop:['Saved bill countries suggested by residence and nationality (never restrictive), search across billers, and a save-to-My-Bills step.','دول فواتير محفوظة مقترحة حسب الإقامة والجنسية دون تقييد، وبحث شامل في الجهات، وخطوة للحفظ في فواتيري.'],
@@ -1069,7 +1096,7 @@ n_branches_cur:['"Branches near you" doesn’t navigate to a meaningful destinat
 n_branches_prop:['Map and list, location permission with manual search fallback, distance, hours, contact and directions.','خريطة وقائمة، وإذن الموقع مع بديل البحث اليدوي، والمسافة وساعات العمل والتواصل والاتجاهات.'], n_branches_ben:['Customers reach a branch when they need one.','يصل العملاء إلى الفرع عند الحاجة.'],
 n_lang_cur:['Switching to Arabic leaves some labels in Services and More in English.','عند التبديل للعربية تبقى بعض العناوين في الخدمات والمزيد بالإنجليزية.'], n_lang_fric:['Mixed-language screens reduce trust and clarity for Arabic speakers.','الشاشات المختلطة اللغة تقلل الثقة والوضوح لمتحدثي العربية.'],
 n_lang_prop:['Every label, message, error and notification translated; full RTL layout; IBANs, card numbers and references kept left-to-right.','ترجمة كل العناوين والرسائل والأخطاء والإشعارات، وواجهة كاملة من اليمين لليسار، مع إبقاء الآيبان وأرقام البطاقات والمراجع من اليسار لليمين.'], n_lang_ben:['A native experience for Arabic-speaking customers.','تجربة أصيلة لمتحدثي العربية.'],
-f_top_up:['Home: Top Up','الرئيسية: الشحن'], f_shows_more:['Show more','عرض المزيد'], f_pay_bills:['Pay Your Bills','ادفع فواتيرك'], f_home:['Home','الرئيسية'], f_bills_tile:['Pay Bills / Recharge','الفواتير / الشحن'],
+f_top_up:['Home: Top Up','الرئيسية: الشحن'], f_shows_more:['Show more','عرض المزيد'], f_pay_bills:['Pay Your Bills','ادفع فواتيرك'], f_home:['Home','الرئيسية'], f_bills_tile:['Pay Bills / Recharge','الفواتير / الشحن'], f_bill_type:['Bill type','نوع الفاتورة'],
 f_sel_country:['Select country','اختر الدولة'], f_sel_cat:['Select category','اختر الفئة'], f_provider:['Choose provider','اختر المزوّد'], f_saved_country:['Saved country','دولة محفوظة'], f_enter_acct:['Enter account','أدخل الحساب'], f_pay1:['Pay 1 bill','ادفع فاتورة'],
 f_mybills:['My Bills','فواتيري'], f_select_n:['Select bills','حدد الفواتير'], f_pay_once:['Pay once','ادفع مرة واحدة'], f_pay_method:['Payment method','طريقة الدفع'], f_debit_only:['Debit card focus','التركيز على بطاقة الخصم'],
 f_debit_credit_wallet:['Debit / credit / wallets','خصم / ائتمان / محافظ'], f_fees_upfront:['Fees upfront','الرسوم مسبقاً'], f_add_recipient:['Add recipient','إضافة مستفيد'], f_someone:['Someone else','شخص آخر'], f_select_bank_mixed:['Banks + wallets mixed','بنوك ومحافظ مختلطة'],
@@ -1100,7 +1127,7 @@ function render(top) {
   nav.innerHTML = navHTML(def.tab);
   $('#sb').className = 'statusbar' + (def.light ? ' light' : '');
   renderOv(); renderPanel(); renderFab(def); PART.mbBar();
-  if (top) { scr.scrollTop = 0; scr.focus({preventScroll:true}); }
+  if (top) { scr.scrollTop = 0; scr.focus({preventScroll:true}); fabClear(); }
   if (def.after) def.after();
   try { history.replaceState(null, '', '#/' + S.route); } catch (e) {}
 }
@@ -1109,8 +1136,15 @@ const PART = {};
 function renderFab(def) {
   const f = $('#fabwrap');
   f.innerHTML = def.fab ? `<button class="fab" data-a="openChat" aria-label="${t('assistant')}">${ic('chat', 'lg')}</button>` : '';
+  fabClear();
 }
 let toastT;
+// Home: step the assistant button aside while it would sit on top of the bills list.
+function fabClear() {
+  const f = $('.fab'), l = $('#homeBills'); if (!f) return;
+  const a = f.getBoundingClientRect(), b = l && l.getBoundingClientRect();
+  f.classList.toggle('away', !!b && b.top < a.bottom && b.bottom > a.top);
+}
 function toast(msg, kind = 'ok') {
   const el = $('#toast');
   el.innerHTML = `<div class="toast" role="status">${ic(kind === 'err' ? 'alert' : kind === 'info' ? 'info' : 'check', 'sm')}<span>${msg}</span></div>`;
@@ -1184,7 +1218,7 @@ function resolveBill(b, retry) {
   if (s.paid || b.paidLocal) { S.retr[b.id] = {st:'paid', at:b.paidAt}; return; }
   S.retr[b.id] = {st:'ok', amt:s.amt, cur:s.cur || 'AED', due:addDays(s.due), min:s.min, at:new Date()};
 }
-function updRetr() { if (S.route === 'mybills') { part('mbList'); part('mbSum'); part('mbBar'); } if (S.route === 'home') part('homeBills'); $('#bnav').innerHTML = navHTML((R[S.route] || {}).tab); }
+function updRetr() { if (S.route === 'mybills') { part('mbList'); part('mbSum'); part('mbBar'); } if (S.route === 'home') { part('homeBills'); fabClear(); } $('#bnav').innerHTML = navHTML((R[S.route] || {}).tab); }
 function aedOf(p) { return p.cur === 'AED' ? p.amt : +(p.amt / COUNTRIES[p.cur === 'EGP' ? 'EG' : p.cur === 'INR' ? 'IN' : 'OM'].rate).toFixed(2); }
 
 /* =========================== HOME =========================== */
@@ -1210,19 +1244,10 @@ R.home = {tab:'home', fab:true, enter() { /* light pre-fetch so the homepage sho
   </div>
 
   <section class="sec" aria-labelledby="bp-h">
-    <div class="sec-hd"><h2 id="bp-h">${t('bills_payments')} ${tag('new')}</h2></div>
-    <div class="bp-grid">
-      <button class="bp-tile" style="background:linear-gradient(140deg,#0F4C85,#0B3A66)" data-a="go" data-v="paybills">
-        <span>${ic('bills')}</span><span><b>${t('pay_bills')}</b><br><small>${t('pay_bills_d')}</small></span><span class="bg-ic">${ic('bills')}</span></button>
-      <button class="bp-tile" style="background:linear-gradient(140deg,#F2883E,#D9581A)" data-a="go" data-v="topup">
-        <span>${ic('phone')}</span><span><b>${t('recharge')}</b><br><small>${t('recharge_d')}</small></span><span class="bg-ic">${ic('phone')}</span></button>
-    </div>
+    <div class="sec-hd"><h2 id="bp-h">${t('bills_recharge')} ${tag('new')}</h2><button class="link" data-a="homeAllBillers">${t('all_billers')}</button></div>
+    <div id="homeOpts">${PART.homeOpts()}</div>
     <div id="homeBills">${PART.homeBills()}</div>
-    <div class="chips" style="margin-top:10px" aria-label="${t('bill_countries')}">
-      <span class="t-muted" style="align-self:center;flex:none">${t('bills_for')}</span>
-      ${S.billCountries.map(c => `<button class="chip" data-a="billCountryGo" data-v="${c}">${flag(c)} ${cname(c)}</button>`).join('')}
-      <button class="chip add" data-a="sheetCountries">${ic('plus', 'xs')} ${t('add_country')}</button>
-    </div>
+    ${PART.homeRecharge()}
   </section>
 
   <section class="sec" aria-labelledby="rc-h">
@@ -1249,18 +1274,31 @@ R.home = {tab:'home', fab:true, enter() { /* light pre-fetch so the homepage sho
   <p class="note" style="padding:14px 18px 0">${ic('info', 'xs')}<span>${t('proto_footer')}</span></p>`;
 }};
 function svc(i, k, a, v, badge = '') { return `<button class="svc" data-a="${a}" data-v="${v}"><span class="ic">${ic(i)}</span>${t(k)}${badge ? `<span class="nb">${badge}</span>` : ''}</button>`; }
+PART.homeOpts = () => {
+  const c = S.billCountry;
+  return `<div class="chips" role="group" aria-label="${t('bill_countries')}">
+      ${S.billCountries.map(x => `<button class="chip ${x === c ? 'on' : ''}" style="height:44px" data-a="homeCountry" data-v="${x}" aria-pressed="${x === c}">${flag(x)} ${cname(x)}</button>`).join('')}
+      <button class="chip add" style="height:44px" data-a="sheetCountries">${ic('plus', 'xs')} ${t('add_country')}</button></div>
+    <div class="card bo-card"><div class="svc-grid">${BILL_OPTS[c].map(([k, i]) => `<button class="svc ${k === 'bo_recharge' ? 'hot' : ''}" data-a="billOpt" data-v="${k}"><span class="ic">${ic(i)}</span>${t(k)}</button>`).join('')}</div></div>`;
+};
 PART.homeBills = () => {
-  const due = dueBills(); const tot = due.reduce((s, b) => s + aedOf(billPayable(b)), 0);
-  const running = S.retrRunning;
-  const next = due.map(b => billState(b).due).filter(Boolean).sort((a, b) => a - b)[0];
-  const overdue = due.some(b => billState(b).due && billState(b).due < TODAY);
-  return `<button class="mybills-strip" data-a="tab" data-v="mybills">
-    <span class="mb-ic">${ic('folder')}</span>
-    <span class="grow"><span class="t-strong">${t('my_bills')}</span><br>
-      <span class="t-muted">${running ? `<span class="spinner" style="width:11px;height:11px;border-width:2px"></span> ${t('checking_bills')}` :
-        due.length ? `${t('n_due', {n:due.length})} · ${overdue ? `<b style="color:var(--err)">${t('one_overdue')}</b>` : next ? t('next_due', {d:fmtD(next)}) : ''}` : t('all_paid')}</span></span>
-    ${!running && due.length ? `<span class="amt">${M(tot)}</span>` : ''}${chev()}
-  </button>`;
+  const due = dueBills().sort((a, b) => (billState(a).due || Infinity) - (billState(b).due || Infinity));
+  const tot = due.reduce((s, b) => s + aedOf(billPayable(b)), 0);
+  const bad = S.bills.filter(b => billState(b).st === 'err').length;
+  const head = `<div class="sub-hd"><h3>${t('bills_due')}</h3><button class="link" data-a="tab" data-v="mybills">${t('my_bills')}</button></div>`;
+  if (S.retrRunning) return `${head}<div class="list" role="status"><span class="sr-only">${t('checking_bills')}</span>${[1, 2, 3].map(() => `<div class="due-row"><span class="skel" style="width:42px;height:42px;border-radius:12px;flex:none"></span><span class="grow"><span class="skel" style="display:block;width:60%"></span><span class="skel" style="display:block;width:40%;margin-top:8px"></span></span></div>`).join('')}</div>`;
+  const warn = bad ? `<p class="note" style="margin:8px 2px 0">${ic('alert', 'xs')}<span>${t('n_unchecked', {n:bad})}</span></p>` : '';
+  if (!due.length) return `${head}${bad ? '' : `<div class="card row"><span class="mb-ic" style="background:var(--ok-bg);color:var(--ok)">${ic('check')}</span><span>${t('all_paid')}</span></div>`}${warn}`;
+  const row = b => { const p = billPayable(b); const d = billState(b).due; const od = d && d < TODAY; const amt = money(p.amt, p.cur);
+    return `<div class="due-row">${billerLogo(b.biller)}<span class="grow"><span class="nm">${esc(L(b.nick))}</span><span class="t-small"><b class="num">${esc(amt)}</b>${d ? ` · <span style="color:${od ? 'var(--err)' : 'var(--muted)'}">${t(od ? 'overdue_since' : 'due_on', {d:fmtD(d)})}</span>` : ''}</span></span>
+      <button class="btn ghost sm" data-a="payOne" data-v="${b.id}" aria-label="${esc(t('pay_x', {n:L(b.nick), a:amt}))}">${t('pay')}</button></div>`; };
+  return `${head}<div class="list">${due.slice(0, 3).map(row).join('')}
+    ${due.length > 3 ? `<button class="li" data-a="tab" data-v="mybills"><span class="grow t-small t-strong">${t('n_more_due', {n:due.length - 3})}</span>${chev()}</button>` : ''}
+    ${due.length > 1 ? `<div class="due-foot"><button class="btn primary" style="height:46px" data-a="homePayAll">${t('pay_all_n', {n:due.length})} · ${M(tot)}</button></div>` : ''}</div>${warn}`;
+};
+PART.homeRecharge = () => {
+  const pre = S.bills.filter(b => b.type === 'pre' && b.last);
+  return pre.length ? `<div class="sub-hd"><h3>${t('recharge_again')}</h3></div><div class="chips">${pre.map(b => `<button class="chip" style="height:44px;padding-inline-start:6px" data-a="repeatRecharge" data-v="${b.id}"><span class="logo round ${BILLERS[b.biller].obs ? '' : 'ph'}" style="width:32px;height:32px;font-size:11px;background:${BILLERS[b.biller].col}" aria-hidden="true">${esc(BILLERS[b.biller].mono)}</span>${esc(L(b.nick))} · ${M(b.last.amt, b.last.cur || 'AED', 0)}</button>`).join('')}</div>` : '';
 };
 
 /* =========================== PAY BILLS (browse) =========================== */
@@ -1292,12 +1330,12 @@ PART.billBrowse = () => {
 function billerList(list, head) {
   if (!list.length) return `<div class="card" style="text-align:center"><p class="t-strong" style="margin:4px 0">${t('no_billers')}</p><p class="t-muted" style="margin:0">${t('no_billers_d')}</p></div>`;
   return `<div class="group-hd">${head}</div><div class="list">${list.map(([id, b]) => `<button class="li" data-a="go" data-v="biller" data-p='{"id":"${id}"}'>${billerLogo(id)}
-    <span class="grow"><span class="t-strong" style="font-size:14px">${L(b.n)}</span><br><span class="t-muted">${b.prepaid ? t('pre_and_post') : t('postpaid')} · ${b.enq ? t('auto_fetch') : t('manual_amount')}</span></span>
+    <span class="grow"><span class="t-strong" style="font-size:14px">${L(b.n)}</span><br><span class="t-muted">${b.topup ? t('topup_kind') : b.prepaid ? t('pre_and_post') : t('postpaid')} · ${b.enq ? t('auto_fetch') : t('manual_amount')}</span></span>
     ${b.obs ? tag('obs') : tag('tbc', t('tag_illus'))}</button>`).join('')}</div>`;
 }
 
 /* =========================== BILLER (add / pay one) =========================== */
-R.biller = {tab:'home', light:true, nonav:true, enter() { S.bf = {acct:'', nick:'', group:'home', save:true, st:'form', type:S.params.type || 'post'}; }, view(p) {
+R.biller = {tab:'home', light:true, nonav:true, enter() { S.bf = {acct:'', nick:'', group:'home', save:true, st:BILLERS[S.params.id].topup ? 'na' : 'form', type:S.params.type || 'post'}; }, view(p) {
   const b = BILLERS[p.id]; const f = S.bf;
   return appbar(L(b.n), {right:helpBtn('bills')}) + `
   <div class="pad stack">
@@ -1305,8 +1343,8 @@ R.biller = {tab:'home', light:true, nonav:true, enter() { S.bf = {acct:'', nick:
     ${b.prepaid ? `<div class="seg" role="tablist">${['post', 'pre'].map(x => `<button role="tab" class="${f.type === x ? 'on' : ''}" data-a="bfType" data-v="${x}" aria-selected="${f.type === x}">${t(x === 'post' ? 'postpaid' : 'prepaid')}</button>`).join('')}</div>` : ''}
     <label class="field" id="fAcct"><span>${L(b.acct)} <span class="req">*</span></span>
       <input class="input" inputmode="${/mobile|landline/i.test(b.acct.en) ? 'tel' : 'text'}" data-in="bfAcct" value="${esc(f.acct)}" autocomplete="off" aria-describedby="acctHelp">
-      <div class="help" id="acctHelp">${t('acct_help')}</div></label>
-    <div id="bfResult">${PART.bfResult()}</div>
+      <div class="help" id="acctHelp">${t(b.help || 'acct_help')}</div></label>
+    <div id="bfResult" class="stack">${PART.bfResult()}</div>
   </div>`;
 }};
 PART.bfResult = () => {
@@ -1317,6 +1355,11 @@ PART.bfResult = () => {
       ${f.save ? `<label class="field"><span>${t('nickname')}</span><input class="input" data-in="bfNick" value="${esc(f.nick)}" placeholder="${t('nickname_ph')}"></label>
       <div><span class="t-small t-strong">${t('group')}</span><div class="chips" style="margin-top:6px">${S.groups.map(g => `<button class="chip ${f.group === g.id ? 'on' : ''}" data-a="bfGroup" data-v="${g.id}">${L(g.n)}</button>`).join('')}</div></div>` : ''}
     </div>`;
+  if (b.topup) return `<div><label class="field"><span>${t('topup_amt')} <span class="req">*</span></span><input class="input num" inputmode="decimal" data-in="bfManual" value="${f.manual || ''}" placeholder="0.00"></label>
+      <div class="chips" style="margin-top:8px">${[50, 100, 200].map(d => `<button class="chip ${f.manual === d ? 'on' : ''}" style="height:44px" data-a="bfTopAmt" data-v="${d}">${M(d, 'AED', 0)}</button>`).join('')}</div></div>
+    <div class="card between"><span><span class="t-strong">${t('save_to_mybills')}</span><br><span class="t-muted">${t('save_topup_d')}</span></span>
+      <button class="switch ${f.save ? 'on' : ''}" role="switch" aria-checked="${f.save}" data-a="bfSave" aria-label="${t('save_to_mybills')}"></button></div>
+    <button class="btn primary" data-a="bfPay">${t('continue')}</button>`;
   if (f.type === 'pre') {
     return `${saveBlock}<button class="btn primary" data-a="bfPrepaid">${t('continue_recharge')}</button>`;
   }
@@ -2112,6 +2155,9 @@ SHEETS.countries = {title:() => t('bill_countries'), view() {
       <span class="t-muted">${c === 'AE' ? t('sig_res') : c === S.nat ? t('sig_nat') : t('sig_avail')}</span></span><span class="check ${on ? 'on' : ''}">${on ? ic('check') : ''}</span></button>`; }).join('')}</div>
     <p class="note" style="margin-top:10px">${ic('info', 'xs')}<span>${t('countries_note')}</span></p><button class="btn primary" style="margin-top:12px" data-a="closeOvRender">${t('done')}</button>`;
 }};
+SHEETS.billOpt = {title:a => t(a.k), view(a) {
+  return `<div class="list" style="box-shadow:none;border:1px solid var(--line)">${a.ids.map(id => { const b = BILLERS[id]; return `<button class="li" data-a="go" data-v="biller" data-p='{"id":"${id}"}'>${billerLogo(id)}<span class="grow t-strong" style="font-size:14px">${L(b.n)}</span>${b.obs ? tag('obs') : tag('tbc', t('tag_illus'))}${chev()}</button>`; }).join('')}</div>`;
+}};
 SHEETS.group = {title:() => t('new_group'), view() {
   return `<label class="field"><span>${t('group_name')}</span><input class="input" id="grpName" autofocus maxlength="20" placeholder="${t('group_ph')}"></label><div id="grpErr"></div>
   <p class="t-muted">${t('group_d')}</p><button class="btn primary" data-a="addGroup">${t('create_group')}</button>`;
@@ -2260,8 +2306,8 @@ const NOTEMAP = {home:'home', services:'home', notifications:'home', pending:'ho
   checkout:'checkout', cards:'checkout', addCard:'checkout', sendReview:'checkout', send:'send', sendAmount:'send', sendRecipient:'send', sendProvider:'send', sendDetails:'send', sendDone:'send', recipients:'send',
   sendPurpose:'purpose', activity:'activity', travel:'travel', tcManage:'travel', help:'help', chat:'help', branches:'branches', more:'lang', about:'lang'};
 const FLOWS = {
-  home:[['f_top_up', 'f_shows_more', 'f_pay_bills'], ['f_home', 'f_bills_tile']],
-  paybills:[['f_pay_bills', 'f_sel_country', 'f_sel_cat', 'f_provider'], ['f_bills_tile', 'f_saved_country', 'f_provider']],
+  home:[['f_pay_bills', 'f_sel_country', 'f_sel_cat', 'f_provider'], ['f_bill_type', 'f_provider']],
+  paybills:[['f_pay_bills', 'f_sel_country', 'f_sel_cat', 'f_provider'], ['f_home', 'f_bill_type', 'f_provider']],
   mybills:[['f_pay_bills', 'f_sel_country', 'f_sel_cat', 'f_provider', 'f_enter_acct', 'f_pay1'], ['f_mybills', 'f_select_n', 'f_pay_once']],
   checkout:[['f_pay_method', 'f_debit_only'], ['f_pay_method', 'f_debit_credit_wallet', 'f_fees_upfront']],
   send:[['f_add_recipient', 'f_someone', 'f_select_bank_mixed'], ['f_add_recipient', 'f_bank_or_wallet', 'f_search_logo', 'f_tailored_form']],
@@ -2331,20 +2377,33 @@ A.rerunRetr = () => { S.retrAt = null; Object.keys(S.retr).forEach(k => delete S
 A.resetOk = () => { const l = S.lang; S = freshState(); S.lang = l; tab('home'); toast(t('demo_reset')); };
 
 /* bills browse */
+A.homeCountry = c => { S.billCountry = c; part('homeOpts'); fabClear(); const b = $('#homeOpts .chip.on'); b && b.focus({preventScroll:true}); };
+A.homeAllBillers = () => A.billCountryGo(S.billCountry);
+A.homePayAll = () => { S.mbGroup = 'all'; A.payAll(); };
+A.billOpt = k => {
+  const [, , ids] = BILL_OPTS[S.billCountry].find(o => o[0] === k);
+  if (!ids) { Object.assign(S.topup, {c:S.billCountry, amt:null, num:'', save:false}); go('topup'); return; }
+  if (ids.length === 1) go('biller', {id:ids[0]}); else sheet('billOpt', {k, ids});
+};
+A.bfTopAmt = v => { S.bf.manual = +v; part('bfResult'); };
 A.billCountryGo = c => { S.billCountry = c; S.paybills.cat = null; S.paybills.q = ''; go('paybills'); };
 A.sheetCountries = () => sheet('countries');
 A.togCountry = c => { const i = S.billCountries.indexOf(c); if (i >= 0) { if (S.billCountries.length === 1) { toast(t('keep_one'), 'err'); return; } S.billCountries.splice(i, 1); if (S.billCountry === c) S.billCountry = S.billCountries[0]; } else S.billCountries.push(c); renderOv(); };
 A.setBillCountry = c => { S.billCountry = c; S.paybills.cat = null; render(); };
 A.billCat = k => { S.paybills.cat = S.paybills.cat === k ? null : k; part('billBrowse'); };
 IN.billSearch = v => { S.paybills.q = v; part('billBrowse'); };
-IN.bfAcct = v => { S.bf.acct = v; if (S.bf.st !== 'form') { S.bf.st = 'form'; part('bfResult'); } setErr('fAcct', 'acctErr', ''); };
+IN.bfAcct = v => { S.bf.acct = v; if (S.bf.st !== 'form' && !BILLERS[S.params.id].topup) { S.bf.st = 'form'; part('bfResult'); } setErr('fAcct', 'acctErr', ''); };
 IN.bfNick = v => S.bf.nick = v; IN.bfManual = v => S.bf.manual = num(v);
 A.bfType = v => { S.bf.type = v; render(); };
 A.bfSave = () => { S.bf.save = !S.bf.save; part('bfResult'); };
 A.bfGroup = v => { S.bf.group = v; part('bfResult'); };
+function acctOk() {
+  if (S.bf.acct.replace(/\s/g, '').length >= 5) return true;
+  const f = $('#fAcct'); f.classList.add('invalid'); if (!$('#acctErr')) f.insertAdjacentHTML('beforeend', '<div id="acctErr"></div>'); errBox('acctErr', t('err_acct')); f.querySelector('input').focus(); return false;
+}
 A.bfFetch = () => {
   const b = BILLERS[S.params.id]; const acct = S.bf.acct.replace(/\s/g, '');
-  if (acct.length < 5) { const f = $('#fAcct'); f.classList.add('invalid'); if (!$('#acctErr')) f.insertAdjacentHTML('beforeend', '<div id="acctErr"></div>'); errBox('acctErr', t('err_acct')); f.querySelector('input').focus(); return; }
+  if (!acctOk()) return;
   if (!b.enq) { S.bf.st = 'na'; part('bfResult'); return; }
   S.bf.st = 'loading'; part('bfResult');
   setTimeout(() => { const seed = [...acct].reduce((s, c) => s + c.charCodeAt(0), 0); S.bf.amt = 60 + (seed * 37) % 540; S.bf.st = 'ok'; if (S.route === 'biller') part('bfResult'); }, 1300);
@@ -2359,7 +2418,10 @@ function saveBillFromForm() {
 }
 A.bfSaveOnly = () => { if (S.bf.st === 'na' && !(S.bf.manual > 0) && false) return; if (!S.bf.save) { S.bf.save = true; } const b = saveBillFromForm(); S.mbGroup = 'all'; S.mbType = 'post'; tab('mybills'); toast(t('bill_saved', {n:esc(L(b.nick))})); };
 A.bfPay = () => {
+  const bl = BILLERS[S.params.id];
+  if (bl.topup && !acctOk()) return;
   if (S.bf.st === 'na' && !(S.bf.manual > 0)) { toast(t('err_amount'), 'err'); return; }
+  if (bl.topup) { const amt = S.bf.manual; S.topup.save = S.bf.save; S.co = {ctx:'recharge', items:[{biller:S.params.id, name:bl.n, amt, full:amt, cur:'AED', aed:amt, prepaid:true, num:S.bf.acct.trim()}], method:'c1'}; go('checkout'); return; }
   let item;
   if (S.bf.save) { const b = saveBillFromForm(); item = billItem(b); }
   else { const amt = S.bf.st === 'na' ? S.bf.manual : S.bf.amt; item = {billId:null, biller:S.params.id, name:BILLERS[S.params.id].n, amt, full:amt, cur:'AED', aed:amt, partialOk:BILLERS[S.params.id].partial && S.bf.st === 'ok'}; }
@@ -2631,7 +2693,7 @@ A.ncAdd = () => {
 const SAFE_ROUTES = ['home', 'send', 'mybills', 'activity', 'more', 'paybills', 'topup', 'travel', 'help', 'branches', 'services', 'cards', 'recipients', 'notifications', 'pending', 'about', 'chat'];
 const TAB_OF = {paybills:'home', topup:'home', travel:'home', services:'home', notifications:'home', pending:'home', help:'more', branches:'more', cards:'more', about:'more', chat:'more', recipients:'send'};
 function boot() {
-  scr = $('#scr');
+  scr = $('#scr'); scr.addEventListener('scroll', fabClear, {passive:true});
   document.addEventListener('click', ev => {
     const el = ev.target.closest('[data-a]'); if (!el || el.tagName === 'A') return;
     const a = el.dataset.a; if (!A[a]) { console.warn('no action', a); return; }
