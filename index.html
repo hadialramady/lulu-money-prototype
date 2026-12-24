@@ -465,7 +465,7 @@ function t(k, v) {
   return s;
 }
 const L = o => o == null ? '' : (typeof o === 'string' ? o : (o[S.lang] ?? o.en));
-const CUR_AR = {AED:'د.إ', EGP:'ج.م', INR:'روبية', PKR:'روبية باكستانية', BDT:'تاكا', LKR:'روبية سريلانكية', NPR:'روبية نيبالية', PHP:'بيزو', OMR:'ر.ع'};
+const CUR_AR = {AED:'د.إ', EGP:'ج.م', INR:'روبية', PKR:'روبية باكستانية', BDT:'تاكا', LKR:'روبية سريلانكية', NPR:'روبية نيبالية', PHP:'بيزو', OMR:'ر.ع', JOD:'د.أ', MAD:'د.م', TND:'د.ت', SAR:'ر.س', KWD:'د.ك', QAR:'ر.ق', BHD:'د.ب'};
 const nf = (n, d = 2) => Number(n).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
 function money(n, cur = 'AED', d = 2) {
   const s = nf(n, d);
@@ -493,9 +493,18 @@ const COUNTRIES = {
   NP:{flag:'🇳🇵', n:{en:'Nepal', ar:'نيبال'}, s:{en:'Nepal', ar:'نيبال'}, cur:'NPR', dial:'+977', rate:38.40},
   PH:{flag:'🇵🇭', n:{en:'Philippines', ar:'الفلبين'}, s:{en:'Philippines', ar:'الفلبين'}, cur:'PHP', dial:'+63', rate:15.85},
   OM:{flag:'🇴🇲', n:{en:'Oman', ar:'عُمان'}, s:{en:'Oman', ar:'عُمان'}, cur:'OMR', dial:'+968', rate:0.1048},
+  JO:{flag:'🇯🇴', n:{en:'Jordan', ar:'الأردن'}, s:{en:'Jordan', ar:'الأردن'}, cur:'JOD', dial:'+962', rate:0.1931},
+  MA:{flag:'🇲🇦', n:{en:'Morocco', ar:'المغرب'}, s:{en:'Morocco', ar:'المغرب'}, cur:'MAD', dial:'+212', rate:2.49},
+  TN:{flag:'🇹🇳', n:{en:'Tunisia', ar:'تونس'}, s:{en:'Tunisia', ar:'تونس'}, cur:'TND', dial:'+216', rate:0.79},
+  SA:{flag:'🇸🇦', n:{en:'Saudi Arabia', ar:'السعودية'}, s:{en:'Saudi Arabia', ar:'السعودية'}, cur:'SAR', dial:'+966', rate:1.021},
+  KW:{flag:'🇰🇼', n:{en:'Kuwait', ar:'الكويت'}, s:{en:'Kuwait', ar:'الكويت'}, cur:'KWD', dial:'+965', rate:0.0836},
+  QA:{flag:'🇶🇦', n:{en:'Qatar', ar:'قطر'}, s:{en:'Qatar', ar:'قطر'}, cur:'QAR', dial:'+974', rate:0.9912},
+  BH:{flag:'🇧🇭', n:{en:'Bahrain', ar:'البحرين'}, s:{en:'Bahrain', ar:'البحرين'}, cur:'BHD', dial:'+973', rate:0.1024},
 };
-// Destinations: flags shown in the observed "free money transfers" offer banner.
-const DESTS = ['PK','IN','BD','LK','NP','PH','EG'];
+// Arab destinations: seen in the current app's "Send to Bank Account" list. Others: flags in the "free money transfers" offer banner.
+const ARAB = ['EG','JO','MA','TN','SA','KW','QA','BH','OM'];
+const DESTS = ['PK','IN','BD','LK','NP','PH'].concat(ARAB);
+const NATS = ['EG','JO','MA','IN','PH']; // nationalities offered in Demo controls
 const BILL_MARKETS = ['AE','EG','IN','OM']; // illustrative set of bill-payment markets in the prototype
 const toAED = (amt, cur) => cur === 'AED' ? amt : amt / COUNTRIES[Object.keys(COUNTRIES).find(k => COUNTRIES[k].cur === cur)].rate;
 
@@ -553,6 +562,14 @@ const REQS = {
     LK:[{k:'acct', l:'f_acct', ph:'00012345678', v:'digits', min:8, max:20}, {k:'branch', l:'f_branch', v:'select'}],
     NP:[{k:'acct', l:'f_acct', ph:'01234567890123', v:'digits', min:8, max:20}, {k:'branch', l:'f_branch', v:'select'}],
     PH:[{k:'acct', l:'f_acct', ph:'1234567890', v:'digits', min:10, max:16}],
+    JO:[{k:'iban', l:'f_iban', ph:'JO41 ABCD 0010 0000 0000 0131 0003 02', v:'iban', cc:'JO', len:30}],
+    TN:[{k:'iban', l:'f_iban', ph:'TN59 1000 6035 1835 9847 8831', v:'iban', cc:'TN', len:24}],
+    SA:[{k:'iban', l:'f_iban', ph:'SA03 8000 0000 6080 1016 7519', v:'iban', cc:'SA', len:24}],
+    KW:[{k:'iban', l:'f_iban', ph:'KW89 ABCD 0000 0000 0000 1234 5601 01', v:'iban', cc:'KW', len:30}],
+    QA:[{k:'iban', l:'f_iban', ph:'QA65 ABCD 0000 1234 5678 90AB CDEF G', v:'iban', cc:'QA', len:29}],
+    BH:[{k:'iban', l:'f_iban', ph:'BH25 ABCD 0000 1299 1234 56', v:'iban', cc:'BH', len:22}],
+    OM:[{k:'iban', l:'f_iban', ph:'OM81 0180 0000 0129 9123 456', v:'iban', cc:'OM', len:23}],
+    MA:[{k:'acct', l:'f_rib', ph:'011 780 0000012100012345 67', v:'digits', min:24, max:24}],
   },
   wallet:{k:'wmobile', l:'f_wmobile', v:'digits', min:10, max:10},
 };
@@ -560,6 +577,8 @@ const SAMPLE = {
   PK:{iban:'PK36SCBL0000001123456702'}, EG:{iban:'EG380019000500000000263180002'},
   IN:{acct:'502100345678', ifsc:'ABCD0123456'}, BD:{acct:'1503201234567', routing:'225261732'},
   LK:{acct:'0001234567', branch:'1'}, NP:{acct:'01234567890', branch:'1'}, PH:{acct:'1234567890'},
+  JO:{iban:'JO41ABCD0010000000000131000302'}, TN:{iban:'TN5910006035183598478831'}, SA:{iban:'SA0380000000608010167519'}, KW:{iban:'KW89ABCD0000000000001234560101'}, QA:{iban:'QA65ABCD00001234567890ABCDEFG'}, BH:{iban:'BH25ABCD00001299123456'}, OM:{iban:'OM810180000001299123456'},
+  MA:{acct:'011780000001210001234567'},
 };
 const DELIVERY = {bank:{en:'Usually within 1 business day', ar:'عادةً خلال يوم عمل واحد'}, wallet:{en:'Usually within minutes', ar:'عادةً خلال دقائق'}};
 
@@ -696,7 +715,7 @@ function seedTxns() {
 function freshState() {
   return {
     lang: (localStorage.getItem('lm_lang') || 'en'),
-    route:'home', params:{}, stack:[],
+    route:'home', params:{}, stack:[], nat:'EG',
     billCountries:['AE','EG'], billCountry:'AE',
     groups:[{id:'home', n:{en:'Home', ar:'المنزل'}}, {id:'family', n:{en:'Family', ar:'العائلة'}}, {id:'personal', n:{en:'Personal', ar:'شخصي'}}, {id:'business', n:{en:'Business', ar:'الأعمال'}}],
     bills:seedBills(), bens:seedBens(), cards:seedCards(), txns:seedTxns(),
@@ -787,8 +806,10 @@ paid_with:['Paid with','طريقة الدفع'], charged:['Charged','المبل�
 sim_result_note:['Statuses and references are simulated for this prototype.','الحالات والمراجع محاكاة لأغراض هذا النموذج.'],
 /* send */
 send_money:['Send money','تحويل الأموال'], in_progress:['In progress','قيد التنفيذ'], track:['Track','تتبّع'], saved_recipients:['Saved recipients','المستفيدون المحفوظون'],
+your_country:['Your country','بلدك'], arab_countries:['Arab countries','الدول العربية'], other_countries:['Other countries','دول أخرى'], f_rib:['RIB (24 digits)','رقم الحساب البنكي RIB (24 رقماً)'],
+demo_nat:['Customer nationality','جنسية العميل'], nat_set:['Nationality: {c}. The Send Money list is reordered.','الجنسية: {c}. تم تغيير ترتيب قائمة التحويل.'],
 choose_destination:['Where are you sending?','إلى أين تريد التحويل؟'], search_country:['Search country or currency','ابحث عن دولة أو عملة'],
-rate_line:['1 AED = {r} {c}','1 درهم = {r} {c}'], dest_note:['Destinations shown are those in the current app’s offer banner. Rates are illustrative.','الوجهات المعروضة هي الظاهرة في إعلان التطبيق الحالي. الأسعار توضيحية.'],
+rate_line:['1 AED = {r} {c}','1 درهم = {r} {c}'], dest_note:['Ordered by your nationality. You can send to any country listed. This is a sample of the current app’s destinations; rates are illustrative.','مرتبة حسب جنسيتك، ويمكنك التحويل إلى أي دولة في القائمة. هذه عينة من وجهات التطبيق الحالي والأسعار توضيحية.'],
 digital_wallet:['Digital wallet','محفظة رقمية'], bank_account:['Bank account','حساب بنكي'], send_to:['Send to {c}','تحويل إلى {c}'], you_send:['You send','ترسل'], they_receive:['They receive','يستلم'],
 how_receive:['How will they receive it?','كيف سيستلم المبلغ؟'], wallet_na:['Wallet payouts to {c} aren’t offered in this configuration.','التحويل إلى المحافظ في {c} غير متاح في هذا الإعداد.'],
 existing_journey:['Existing journey, not redesigned here','رحلة حالية لم يُعَد تصميمها هنا'], err_tx_amt:['Enter an amount between AED 10 and AED 25,000 (illustrative limits).','أدخل مبلغاً بين 10 و25,000 درهم (حدود توضيحية).'],
@@ -984,7 +1005,7 @@ svc_g_send:['Send money','تحويل الأموال'], svc_g_bills:['Bills & rec
 svc_note:['"Existing" means the entry appears in the current app. "Proposed" marks new or redesigned features in this prototype.','"حالي" تعني أن الخدمة موجودة في التطبيق الحالي، و"مقترح" تعني ميزة جديدة أو معاد تصميمها في هذا النموذج.'],
 existing_d:['This service exists in the current LuLu Money app. It is outside the scope of this prototype, so it isn’t redesigned here.','هذه الخدمة موجودة في تطبيق لولو موني الحالي، لكنها خارج نطاق هذا النموذج ولم يُعَد تصميمها هنا.'],
 existing_d2:['In production, this would open the current journey.','في التطبيق الفعلي، سيفتح هذا الرحلة الحالية.'],
-profile_line:['Demo customer · Egyptian national · UAE resident','عميل تجريبي · الجنسية مصرية · مقيم في الإمارات'], demo_profile:['Demo','تجريبي'], language:['Language','اللغة'],
+profile_line:['Demo customer · Nationality: {c} · UAE resident','عميل تجريبي · الجنسية: {c} · مقيم في الإمارات'], demo_profile:['Demo','تجريبي'], language:['Language','اللغة'],
 n_cards:['{n} saved cards','{n} بطاقات محفوظة'], n_recipients:['{n} saved','{n} محفوظون'], payment_methods:['Payment methods','طرق الدفع'], about_proto:['About this prototype','عن هذا النموذج'], reset_demo:['Reset demo data','إعادة ضبط البيانات التجريبية'],
 version:['Prototype v1.0 · Dec 2026','النموذج 1.0 · ديسمبر 2026'], lang_switched:['English','العربية'],
 n1:['3 bills are due this week','3 فواتير مستحقة هذا الأسبوع'], n1d:['Pay them together from My Bills.','ادفعها معاً من فواتيري.'], n2:['Transfer delivered','تم تسليم التحويل'], n2d:['Your transfer to Fatma Hassan was delivered.','تم تسليم تحويلك إلى فاطمة حسن.'],
@@ -1033,7 +1054,7 @@ n_checkout_prop:['Methods grouped as debit/credit/wallets/bank; credit-card fund
 n_checkout_ben:['More ways to pay with full cost transparency and a recovery path.','طرق دفع أكثر مع شفافية كاملة للتكلفة ومسار للتعافي.'],
 n_send_cur:['Add Recipient › Add Someone Else › Select Bank mixes banks and wallets, often without logos; wallet lists differ from the home screen.','إضافة مستفيد › شخص آخر › اختر البنك تخلط البنوك والمحافظ غالباً دون شعارات، وتختلف قائمة المحافظ عن الرئيسية.'],
 n_send_fric:['Customers pick the wrong provider type or can’t find their bank.','يختار العملاء نوع المزوّد الخطأ أو لا يجدون بنكهم.'],
-n_send_prop:['Separate Bank account and Digital wallet tabs, search, logos, only supported providers, provider-specific fields with inline validation, saved recipients.','تبويبان منفصلان للحساب البنكي والمحفظة، وبحث وشعارات، والمزوّدون المدعومون فقط، وحقول خاصة بكل مزوّد مع تحقق فوري، ومستفيدون محفوظون.'],
+n_send_prop:['Separate Bank account and Digital wallet tabs, search, logos, only supported providers, provider-specific fields with inline validation, saved recipients. Receiving countries ordered by nationality: own country, then Arab countries for Arab customers, then the rest.','تبويبان منفصلان للحساب البنكي والمحفظة، وبحث وشعارات، والمزوّدون المدعومون فقط، وحقول خاصة بكل مزوّد مع تحقق فوري، ومستفيدون محفوظون. وترتيب دول الاستلام حسب الجنسية: بلد العميل ثم الدول العربية للعملاء العرب ثم البقية.'],
 n_send_ben:['Fewer failed transfers and faster repeat sends.','تحويلات فاشلة أقل وإعادة إرسال أسرع.'],
 n_purpose_cur:['Only two purposes: Family Maintenance and Savings.','غرضان فقط: إعالة الأسرة والادخار.'], n_purpose_fric:['Purposes don’t reflect real needs such as education or medical costs.','لا تعكس الأغراض الاحتياجات الفعلية مثل التعليم أو العلاج.'],
 n_purpose_prop:['Seven plain-language purposes with descriptions, configurable per corridor with reasons when unavailable.','سبعة أغراض بلغة واضحة مع شرح، قابلة للضبط لكل مسار مع توضيح سبب عدم التوفر.'], n_purpose_ben:['More accurate declarations and fewer compliance queries.','تصريحات أدق واستفسارات امتثال أقل.'],
@@ -1245,7 +1266,7 @@ PART.homeBills = () => {
 /* =========================== PAY BILLS (browse) =========================== */
 R.paybills = {tab:'home', light:true, view(p) {
   const c = S.billCountry; const cat = S.paybills.cat;
-  const nat = c === 'EG' ? tag('new', t('for_you_nat')) : c === 'AE' ? tag('new', t('for_you_res')) : '';
+  const nat = c === S.nat ? tag('new', t('for_you_nat')) : c === 'AE' ? tag('new', t('for_you_res')) : '';
   return appbar(t('pay_bills'), {right:helpBtn('bills')}) + `
   <div class="pad stack">
     <div>
@@ -1518,15 +1539,24 @@ R.send = {tab:'send', light:true, view() {
     <div class="list">${S.bens.map(b => benRow(b, true)).join('')}</div></div>
     <div><div class="group-hd"><span>${t('choose_destination')}</span></div>
     <div class="search" style="margin-bottom:8px"><label class="sr-only" for="dsearch">${t('search_country')}</label>${ic('search', 'sm')}<input id="dsearch" class="input" placeholder="${t('search_country')}" data-in="destSearch" value="${esc(S.sendQ || '')}"></div>
-    <div class="list" id="destList">${PART.destList()}</div></div>
+    <div id="destList">${PART.destList()}</div></div>
     <p class="note">${ic('info', 'xs')}<span>${t('dest_note')}</span></p>
   </div>`;
 }};
+// Own country first; Arab nationals then see the other Arab countries (A to Z), then everyone else.
+function destGroups() {
+  const own = DESTS.filter(c => c === S.nat); const rest = DESTS.filter(c => c !== S.nat);
+  if (!ARAB.includes(S.nat)) return [['your_country', own], ['other_countries', rest]];
+  const az = (a, b) => L(COUNTRIES[a].n).localeCompare(L(COUNTRIES[b].n), S.lang);
+  return [['your_country', own], ['arab_countries', rest.filter(c => ARAB.includes(c)).sort(az)], ['other_countries', rest.filter(c => !ARAB.includes(c))]];
+}
 PART.destList = () => {
-  const q = (S.sendQ || '').toLowerCase();
-  const l = DESTS.filter(c => !q || COUNTRIES[c].n.en.toLowerCase().includes(q) || L(COUNTRIES[c].n).includes(S.sendQ || '') || COUNTRIES[c].cur.toLowerCase().includes(q));
-  return l.length ? l.map(c => `<button class="li" data-a="pickDest" data-v="${c}"><span class="flag" style="font-size:26px">${COUNTRIES[c].flag}</span><span class="grow"><span class="t-strong" style="font-size:14px">${L(COUNTRIES[c].n)}</span><br><span class="t-muted">${COUNTRIES[c].cur} · ${t('rate_line', {r:nf(COUNTRIES[c].rate, 2), c:COUNTRIES[c].cur})}</span></span>${chev()}</button>`).join('')
-    : `<div class="pad t-muted" style="text-align:center">${t('no_results')}</div>`;
+  const q = (S.sendQ || '').trim().toLowerCase();
+  const hit = c => { const o = COUNTRIES[c]; return !q || o.n.en.toLowerCase().includes(q) || o.n.ar.includes(q) || o.cur.toLowerCase().includes(q); };
+  const row = c => { const o = COUNTRIES[c]; return `<button class="li" data-a="pickDest" data-v="${c}"><span class="flag" style="font-size:26px">${o.flag}</span><span class="grow"><span class="t-strong" style="font-size:14px">${L(o.n)}</span><br><span class="t-muted">${o.cur} · ${t('rate_line', {r:nf(o.rate, o.rate < 1 ? 4 : 2), c:o.cur})}</span></span>${chev()}</button>`; };
+  const html = destGroups().map(([k, l]) => [k, l.filter(hit)]).filter(([, l]) => l.length)
+    .map(([k, l], i) => `<div class="group-hd"${i ? '' : ' style="margin-top:0"'}>${t(k)}</div><div class="list">${l.map(row).join('')}</div>`).join('');
+  return html || `<div class="list"><div class="pad t-muted" style="text-align:center">${t('no_results')}</div></div>`;
 };
 function benRow(b, sendBtn) {
   const p = PROVIDERS[b.prov]; const id = b.type === 'wallet' ? COUNTRIES[b.c].dial + ' ' + mask(b.acct.wmobile) : mask(b.acct.iban || b.acct.acct);
@@ -2013,7 +2043,7 @@ R.services = {tab:'home', light:true, view() {
 R.more = {tab:'more', light:true, view() {
   const row = (i, k, a, v, right = chev(), sub = '') => `<button class="li" data-a="${a}" data-v="${v}"><span class="mb-ic">${ic(i)}</span><span class="grow"><span class="t-strong" style="font-size:14px">${t(k)}</span>${sub ? `<br><span class="t-muted">${sub}</span>` : ''}</span>${right}</button>`;
   return appbar(t('nav_more'), {noBack:true}) + `<div class="pad stack">
-    <div class="card row"><span class="avatar" style="width:52px;height:52px">OH</span><span class="grow"><span class="t-strong">Omar Hassan</span><br><span class="t-muted">${t('profile_line')}</span></span>${tag('sim', t('demo_profile'))}</div>
+    <div class="card row"><span class="avatar" style="width:52px;height:52px">OH</span><span class="grow"><span class="t-strong">Omar Hassan</span><br><span class="t-muted">${t('profile_line', {c:L(COUNTRIES[S.nat].s)})}</span></span>${tag('sim', t('demo_profile'))}</div>
     <div class="card"><div class="between"><span class="row">${ic('lang')}<span class="t-strong">${t('language')}</span></span>
       <div class="seg" style="width:150px">${['en', 'ar'].map(l => `<button class="${S.lang === l ? 'on' : ''}" data-a="setLang" data-v="${l}" lang="${l}" aria-pressed="${S.lang === l}">${l === 'en' ? 'English' : 'العربية'}</button>`).join('')}</div></div></div>
     <div class="list">${row('globe', 'bill_countries', 'sheet', 'countries', chev(), S.billCountries.map(cname).join(' · '))}${row('card', 'payment_methods', 'go', 'cards', chev(), t('n_cards', {n:S.cards.length}))}${row('users', 'recipients', 'go', 'recipients', chev(), t('n_recipients', {n:S.bens.length}))}${row('bell', 'notifications', 'go', 'notifications')}</div>
@@ -2069,7 +2099,8 @@ R.about = {tab:'more', light:true, view() {
     <p class="note">${ic('alert', 'xs')}<span>${t('about_disc')}</span></p></div>`;
 }};
 function demoControls() {
-  return `<div class="ctrl" role="radiogroup" aria-label="${t('pay_outcome')}"><span class="t-small t-strong">${t('pay_outcome')}</span>${['success', 'partial', 'declined'].map(o => `<button class="opt ${S.outcome === o ? 'on' : ''}" style="min-height:44px;padding:8px 12px" role="radio" aria-checked="${S.outcome === o}" data-a="outcome" data-v="${o}"><span class="radio ${S.outcome === o ? 'on' : ''}"></span><span class="grow" style="font-size:13px">${t('oc_' + o)}</span></button>`).join('')}</div>
+  return `<div class="ctrl" style="margin-bottom:10px"><span class="t-small t-strong">${t('demo_nat')}</span><div class="chips" style="flex-wrap:wrap" role="radiogroup" aria-label="${t('demo_nat')}">${NATS.map(c => `<button class="chip ${S.nat === c ? 'on' : ''}" role="radio" aria-checked="${S.nat === c}" data-a="setNat" data-v="${c}">${flag(c)} ${L(COUNTRIES[c].s)}</button>`).join('')}</div></div>
+    <div class="ctrl" role="radiogroup" aria-label="${t('pay_outcome')}"><span class="t-small t-strong">${t('pay_outcome')}</span>${['success', 'partial', 'declined'].map(o => `<button class="opt ${S.outcome === o ? 'on' : ''}" style="min-height:44px;padding:8px 12px" role="radio" aria-checked="${S.outcome === o}" data-a="outcome" data-v="${o}"><span class="radio ${S.outcome === o ? 'on' : ''}"></span><span class="grow" style="font-size:13px">${t('oc_' + o)}</span></button>`).join('')}</div>
     <div class="btn-row" style="margin-top:8px"><button class="btn line sm" style="flex:1" data-a="rerunRetr">${ic('refresh', 'sm')} ${t('rerun_retr')}</button><button class="btn line sm" style="flex:1" data-a="sheet" data-v="reset">${t('reset_demo')}</button></div>`;
 }
 /* =========================== SHEETS =========================== */
@@ -2078,7 +2109,7 @@ const ILL_RATES = {USD:0.2723, EUR:0.2510, GBP:0.2140, INR:23.95, PKR:76.10, EGP
 SHEETS.countries = {title:() => t('bill_countries'), view() {
   return `<p class="t-muted" style="margin-top:0">${t('countries_d')}</p><div class="list" style="box-shadow:none;border:1px solid var(--line)">${BILL_MARKETS.map(c => { const on = S.billCountries.includes(c);
     return `<button class="li" data-a="togCountry" data-v="${c}" role="checkbox" aria-checked="${on}"><span class="flag" style="font-size:24px">${COUNTRIES[c].flag}</span><span class="grow"><span class="t-strong">${L(COUNTRIES[c].n)}</span><br>
-      <span class="t-muted">${c === 'AE' ? t('sig_res') : c === 'EG' ? t('sig_nat') : t('sig_avail')}</span></span><span class="check ${on ? 'on' : ''}">${on ? ic('check') : ''}</span></button>`; }).join('')}</div>
+      <span class="t-muted">${c === 'AE' ? t('sig_res') : c === S.nat ? t('sig_nat') : t('sig_avail')}</span></span><span class="check ${on ? 'on' : ''}">${on ? ic('check') : ''}</span></button>`; }).join('')}</div>
     <p class="note" style="margin-top:10px">${ic('info', 'xs')}<span>${t('countries_note')}</span></p><button class="btn primary" style="margin-top:12px" data-a="closeOvRender">${t('done')}</button>`;
 }};
 SHEETS.group = {title:() => t('new_group'), view() {
@@ -2294,6 +2325,7 @@ A.journey = v => {
     j_credit:() => { const ids = ['bl1', 'bl2', 'bl3'].filter(id => billPayable(S.bills.find(b => b.id === id))); if (ids.length) { tab('mybills'); S.sel = ids; startCheckout(ids, 'c2'); } else { tab('mybills'); toast(t('wait_retr'), 'info'); } }};
   m[v] && m[v]();
 };
+A.setNat = c => { S.nat = c; render(); if (S.ov && S.ov.k === 'notes') renderOv(); toast(t('nat_set', {c:L(COUNTRIES[c].s)}), 'info'); };
 A.outcome = v => { S.outcome = v; renderPanel(); if (S.route === 'about') render(); if (S.ov && S.ov.k === 'notes') renderOv(); toast(t('oc_set', {o:t('oc_' + v)}), 'info'); };
 A.rerunRetr = () => { S.retrAt = null; Object.keys(S.retr).forEach(k => delete S.retr[k]); S.bills.forEach(b => b._retried = false); if (S.route !== 'mybills') tab('mybills'); else { startRetrieval(true); render(); } };
 A.resetOk = () => { const l = S.lang; S = freshState(); S.lang = l; tab('home'); toast(t('demo_reset')); };
