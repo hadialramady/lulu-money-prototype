@@ -465,7 +465,7 @@ function t(k, v) {
   return s;
 }
 const L = o => o == null ? '' : (typeof o === 'string' ? o : (o[S.lang] ?? o.en));
-const CUR_AR = {AED:'د.إ', EGP:'ج.م', INR:'روبية', PKR:'روبية باكستانية', BDT:'تاكا', LKR:'روبية سريلانكية', NPR:'روبية نيبالية', PHP:'بيزو', OMR:'ر.ع', JOD:'د.أ', MAD:'د.م', TND:'د.ت', SAR:'ر.س', KWD:'د.ك', QAR:'ر.ق', BHD:'د.ب'};
+const CUR_AR = {AED:'د.إ', EGP:'ج.م', INR:'روبية', PKR:'روبية باكستانية', BDT:'تاكا', LKR:'روبية سريلانكية', NPR:'روبية نيبالية', PHP:'بيزو', OMR:'ر.ع', JOD:'د.أ', MAD:'د.م', TND:'د.ت', SAR:'ر.س', KWD:'د.ك', QAR:'ر.ق', BHD:'د.ب', USD:'دولار'};
 const nf = (n, d = 2) => Number(n).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
 function money(n, cur = 'AED', d = 2) {
   const s = nf(n, d);
@@ -500,9 +500,10 @@ const COUNTRIES = {
   KW:{flag:'🇰🇼', n:{en:'Kuwait', ar:'الكويت'}, s:{en:'Kuwait', ar:'الكويت'}, cur:'KWD', dial:'+965', rate:0.0836},
   QA:{flag:'🇶🇦', n:{en:'Qatar', ar:'قطر'}, s:{en:'Qatar', ar:'قطر'}, cur:'QAR', dial:'+974', rate:0.9912},
   BH:{flag:'🇧🇭', n:{en:'Bahrain', ar:'البحرين'}, s:{en:'Bahrain', ar:'البحرين'}, cur:'BHD', dial:'+973', rate:0.1024},
+  LB:{flag:'🇱🇧', n:{en:'Lebanon', ar:'لبنان'}, s:{en:'Lebanon', ar:'لبنان'}, cur:'USD', dial:'+961', rate:0.2723}, // USD payout assumed
 };
-// Arab destinations: seen in the current app's "Send to Bank Account" list. Others: flags in the "free money transfers" offer banner.
-const ARAB = ['EG','JO','MA','TN','SA','KW','QA','BH','OM'];
+// Arab destinations: seen in the current app's "Send to Bank Account" list, except Lebanon (added on request, to be verified). Others: flags in the "free money transfers" offer banner.
+const ARAB = ['EG','JO','MA','TN','SA','KW','QA','BH','OM','LB'];
 const DESTS = ['PK','IN','BD','LK','NP','PH'].concat(ARAB);
 const NATS = ['EG','JO','MA','IN','PH']; // nationalities offered in Demo controls
 const BILL_MARKETS = ['AE','EG','IN','OM']; // illustrative set of bill-payment markets in the prototype
@@ -569,6 +570,7 @@ const REQS = {
     QA:[{k:'iban', l:'f_iban', ph:'QA65 ABCD 0000 1234 5678 90AB CDEF G', v:'iban', cc:'QA', len:29}],
     BH:[{k:'iban', l:'f_iban', ph:'BH25 ABCD 0000 1299 1234 56', v:'iban', cc:'BH', len:22}],
     OM:[{k:'iban', l:'f_iban', ph:'OM81 0180 0000 0129 9123 456', v:'iban', cc:'OM', len:23}],
+    LB:[{k:'iban', l:'f_iban', ph:'LB62 0999 0000 0001 0019 0122 9114', v:'iban', cc:'LB', len:28}],
     MA:[{k:'acct', l:'f_rib', ph:'011 780 0000012100012345 67', v:'digits', min:24, max:24}],
   },
   wallet:{k:'wmobile', l:'f_wmobile', v:'digits', min:10, max:10},
@@ -578,7 +580,7 @@ const SAMPLE = {
   IN:{acct:'502100345678', ifsc:'ABCD0123456'}, BD:{acct:'1503201234567', routing:'225261732'},
   LK:{acct:'0001234567', branch:'1'}, NP:{acct:'01234567890', branch:'1'}, PH:{acct:'1234567890'},
   JO:{iban:'JO41ABCD0010000000000131000302'}, TN:{iban:'TN5910006035183598478831'}, SA:{iban:'SA0380000000608010167519'}, KW:{iban:'KW89ABCD0000000000001234560101'}, QA:{iban:'QA65ABCD00001234567890ABCDEFG'}, BH:{iban:'BH25ABCD00001299123456'}, OM:{iban:'OM810180000001299123456'},
-  MA:{acct:'011780000001210001234567'},
+  MA:{acct:'011780000001210001234567'}, LB:{iban:'LB62099900000001001901229114'},
 };
 const DELIVERY = {bank:{en:'Usually within 1 business day', ar:'عادةً خلال يوم عمل واحد'}, wallet:{en:'Usually within minutes', ar:'عادةً خلال دقائق'}};
 
